@@ -175,7 +175,7 @@ function displayNextImage(){
 
     function IncrementScoreSeen(){
         if (Answers[currentImageIndex] == 1){
-            score ++;
+            score++;
         }
         displayNextImage();
     }
