@@ -233,14 +233,30 @@ Charles :
 - Présentation de mi-parcours
 
 
-Félicité :
+Félicité : 
+Présentation du projet mi-parcours. Suivi du cours de Tiny ML en ligne.
 
 
 Prisha : 
+Avancée sur le cours de TinyML, Présentation de mi-parcours, test et familiarisation avec le casque
 
 Manon :
 Finir la présentation, discussion finale sur le protocole avec Prisha, avancée sur le cours TinyML (partie 2.1)
 
+Mardi 07/05 : 
+Cours de Tiny ML en ligne. Test de récupération de données avec le casque.
+
+Charles :
+- Ajout d'un Leaderboard pour le jeu 1 de la mémoire
+- Ajout d'une limitation de temps pour le jeu 1 de la mémoire
+- Suivi de cours d'IA pour la suite du projet
+- Récolte de données avec le casque 
+
+Prisha : 
+Avancée sur le cours de TinyML, récolte de données avec le casque, écriture du document sur les impacts environnementaux et sociétaux du projet, recherches sur les electrodes à prendre en considération pour les mesures
+
+Manon: 
+Écriture du document sur les impacts sociétaux et environnementaux du projet, récolte de données avec le casque, cours Harvard
 
 
 
