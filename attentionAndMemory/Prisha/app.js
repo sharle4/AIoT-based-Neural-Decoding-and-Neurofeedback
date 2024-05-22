@@ -1,4 +1,5 @@
 //<img src="./images/croix.webp" width="950" height="120" id="monimage" />
+
 var I = "./images/";
 
 
@@ -131,6 +132,7 @@ var pointeur1 = 0;
 var currentImageIndex = -1;
 
 var score = 0;
+
  
 function ChangerImage1(){
 document.getElementById("monimage").src = images1[pointeur1];
@@ -202,8 +204,44 @@ let words = ['the', 'quick', 'brown', 'fox', 'jumps', 'over', 'the', 'lazy', 'do
 let sentence;
 let currentSentenceIndex = 0;
 let score2 = 0;
+let numWords;
+
+function askNumWords(){
+    numWords = prompt("Enter the number of words you want in the sequence:")
+}
+
+function displaySentencePhase1(){
+    //document.getElementById("SubmissionPhase1").style.display = "none";
+    sentence = generateSentences(1,words,numWords);
+    sentenceElement.textContent = sentence[0];
+    setTimeout(submissionPhase1,5000);
+}
+
+function submissionPhase1(){
+    sentenceElement.textContent = '';
+    document.getElementById("SubmissionPhase1").style.display = "block";
+    setTimeout(displaySentencePhase1,10000);
+}
+
+formElement.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submitButton.disabled = true;
+    if (inputElement.value === sentence[0]) {
+        resultElement.textContent = 'Correct!';
+        askNumWords();
+        displaySentencePhase1();
+    } else {
+        resultElement.textContent = 'Incorrect';
+        numFinal = numWords-1;
+        document.getElementById("phase3").style.display = "none";
+        document.getElementById("phase4").style.display = "block";
+        console.log('end of Phase 1');
+        alert("the number of words you should use for the next phase is" + numFinal);
+    }
+});
 
 
+/*
 numWordsElement.addEventListener('change', () => {
     sentence = generateSentences(5, words, Number(numWordsElement.value)); // generate 5 sentences from the words, each sentence is as long as the user wants theme to be
     let currentSentenceIndex = 0;
@@ -211,7 +249,16 @@ numWordsElement.addEventListener('change', () => {
     score = 0;
     displayNextSentence();
 });
+*/
 
+
+function startPhase2(){
+    sentence = generateSentences(5, words, numWords);
+    let currentSentenceIndex = 0;
+    currentSentenceIndex = 0;
+    score = 0;
+    displayNextSentence();
+}
 function generateSentences(numSentences, words, wordsPerSentence) {
     let sentences = [];
     for (let i = 0; i < numSentences; i++) {
@@ -253,7 +300,7 @@ formElement.addEventListener('submit', (event) => {
         resultElement.textContent = 'Correct!';
         score2++;
     } else {
-        resultElement.textContent = 'Incorrect, try again.';
+        resultElement.textContent = 'Incorrect';
     }
 });
 
