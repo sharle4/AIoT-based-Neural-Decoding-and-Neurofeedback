@@ -207,7 +207,7 @@ let score2 = 0;
 let numWords;
 
 function askNumWords(){
-    numWords = prompt("Enter the number of words you want in the sequence:")
+    numWords = prompt("Enter the number of words you want in the sequence :")
 }
 
 function displaySentencePhase1(){
@@ -236,7 +236,7 @@ formElement.addEventListener('submit', (event) => {
         document.getElementById("phase3").style.display = "none";
         document.getElementById("phase4").style.display = "block";
         console.log('end of Phase 1');
-        alert("the number of words you should use for the next phase is" + numFinal);
+        alert("the number of words you should use for the next phase is : " + numFinal);
     }
 });
 
@@ -259,7 +259,7 @@ function startPhase2(){
     score = 0;
     displayNextSentence();
 }
-function generateSentences(numSentences, words, wordsPerSentence) {
+function generateSentences(numSentences, words, wordsperSentence) {
     let sentences = [];
     for (let i = 0; i < numSentences; i++) {
         let sentenceWords = [];
@@ -277,7 +277,7 @@ function displayNextSentence() {
     document.getElementById("submissionPhase").style.display = "none";
     if (currentSentenceIndex < sentence.length) {
         submitButton.disabled = false;
-        sentenceElement.textContent = sentence[currentSentenceIndex];
+        sentence2Element.textContent = sentence[currentSentenceIndex];
         currentSentenceIndex++;
         setTimeout(submissionPhase, 5000); // display next sentence after 5 seconds
     } else {
@@ -286,7 +286,7 @@ function displayNextSentence() {
     }
 }
 function submissionPhase(){
-    sentenceElement.textContent = '';
+    sentence2Element.textContent = '';
     document.getElementById("submissionPhase").style.display = "block";
 setTimeout(displayNextSentence, 15000); // hide sentence after 5 seconds
 }
