@@ -211,7 +211,7 @@ function askNumWords(){
 }
 
 function displaySentencePhase1(){
-    //document.getElementById("SubmissionPhase1").style.display = "none";
+    document.getElementById("SubmissionPhase1").style.display = "none";
     sentence = generateSentences(1,words,numWords);
     sentenceElement.textContent = sentence[0];
     setTimeout(submissionPhase1,5000);
@@ -252,7 +252,8 @@ numWordsElement.addEventListener('change', () => {
 */
 
 
-function startPhase2(){
+function startPhase2(event){
+    event.preventDefault();
     sentence = generateSentences(5, words, numWords);
     let currentSentenceIndex = 0;
     currentSentenceIndex = 0;
@@ -277,7 +278,8 @@ function displayNextSentence() {
     document.getElementById("submissionPhase").style.display = "none";
     if (currentSentenceIndex < sentence.length) {
         submitButton.disabled = false;
-        sentence2Element.textContent = sentence[currentSentenceIndex];
+        sentenceElement.textContent = sentence[currentSentenceIndex];
+        print(sentence[currentSentenceIndex]);
         currentSentenceIndex++;
         setTimeout(submissionPhase, 5000); // display next sentence after 5 seconds
     } else {
@@ -286,7 +288,7 @@ function displayNextSentence() {
     }
 }
 function submissionPhase(){
-    sentence2Element.textContent = '';
+    sentenceElement.textContent = '';
     document.getElementById("submissionPhase").style.display = "block";
 setTimeout(displayNextSentence, 15000); // hide sentence after 5 seconds
 }
