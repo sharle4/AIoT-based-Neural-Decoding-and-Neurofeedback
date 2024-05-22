@@ -259,7 +259,7 @@ function startPhase2(){
     score = 0;
     displayNextSentence();
 }
-function generateSentences(numSentences, words, wordsperSentence) {
+function generateSentences(numSentences, words, wordsPerSentence) {
     let sentences = [];
     for (let i = 0; i < numSentences; i++) {
         let sentenceWords = [];
