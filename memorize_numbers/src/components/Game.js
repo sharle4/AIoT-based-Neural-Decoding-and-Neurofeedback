@@ -9,6 +9,7 @@ function Memory() {
   let [gameReady, setGameReady] = useState(false);
   let [cardsFlipped, setCardsFlipped] = useState(false);
 
+  
   // kep first card info
   let [firstCard, setFirstCard] = useState(null);
   // is it first click?

@@ -8,9 +8,9 @@ function MemorizeNumbersGame() {
   const [gameStarted, setGameStarted] = useState(false);
   const [gameOver, setGameOver] = useState(false);
   const [message, setMessage] = useState("");
-  const [countdown, setCountdown] = useState(5); // 5 seconds countdown
   const [sequenceLength, setSequenceLength] = useState(5); // New state for sequence length
-
+  const [countdown, setCountdown] = useState(20); // 10 seconds countdown
+  const [inputCountdown, setInputCountdown] = useState(10); // New state for input countdown
 
   function generateSequence() {
     const newSequence = [];
@@ -19,7 +19,7 @@ function MemorizeNumbersGame() {
     }
     setSequence(newSequence);
     setShowSequence(true);
-    setCountdown(5); // Start the countdown here
+    setCountdown(20); // Start the countdown here
   }
 
   const increaseSequenceLength = () => {
@@ -60,8 +60,23 @@ function MemorizeNumbersGame() {
     setGameOver(false);
     setMessage("");
     generateSequence();
+    setInputCountdown(10);
   }
   
+  useEffect(() => {
+    let timer;
+    if (!showSequence && inputCountdown > 0) {
+      timer = setInterval(() => {
+        setInputCountdown(inputCountdown - 1);
+      }, 1000);
+    } else if (inputCountdown === 0) {
+      checkAnswer();
+    } else {
+      clearInterval(timer);
+    }
+    return () => clearInterval(timer);
+  }, [showSequence, inputCountdown]);
+
 
   return (
     <div className="game-container">
@@ -85,7 +100,8 @@ function MemorizeNumbersGame() {
         <div>
           <input type="text" value={userInput} onChange={handleInputChange} />
           <button onClick={checkAnswer}>Enter</button>
-      
+          <div>Time left to enter sequence: {inputCountdown}</div> {/* Display the input countdown */}
+
         </div>
       )}
     </div>
