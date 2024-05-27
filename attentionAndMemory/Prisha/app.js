@@ -211,6 +211,9 @@ function askNumWords(){
 }
 
 function displaySentencePhase1(){
+    console.log('displaySentencePhase1 starts');    
+    resultElement.textContent = ' ';
+    console.log("result empty");
     document.getElementById("SubmissionPhase1").style.display = "none";
     sentence = generateSentences(1,words,numWords);
     sentenceElement.textContent = sentence[0];
@@ -228,10 +231,14 @@ formElement.addEventListener('submit', (event) => {
     submitButton.disabled = true;
     if (inputElement.value === sentence[0]) {
         resultElement.textContent = 'Correct!';
+        console.log('Correct!');
         askNumWords();
-        displaySentencePhase1();
+        submitButton.disabled = false;
+        //displaySentencePhase1();
     } else {
-        resultElement.textContent = 'Incorrect';
+        //resultElement.textContent = 'Incorrect';
+        console.log('Incorrect');
+        submitButton.disabled = false;  
         numFinal = numWords-1;
         document.getElementById("phase3").style.display = "none";
         document.getElementById("phase4").style.display = "block";
@@ -251,13 +258,18 @@ numWordsElement.addEventListener('change', () => {
 });
 */
 
+const sentenceElement2 = document.getElementById('sentence2');
+
 
 function startPhase2(event){
+    console.log('start phase 2');
     event.preventDefault();
     sentence = generateSentences(5, words, numWords);
+    sentenceElement2.textContent = '';
+    console.log(sentence);
     let currentSentenceIndex = 0;
     currentSentenceIndex = 0;
-    score = 0;
+    score2 = 0;
     displayNextSentence();
 }
 function generateSentences(numSentences, words, wordsPerSentence) {
@@ -275,22 +287,24 @@ function generateSentences(numSentences, words, wordsPerSentence) {
 
 
 function displayNextSentence() {
+    console.log('displayNextSentence starts');
     document.getElementById("submissionPhase").style.display = "none";
     if (currentSentenceIndex < sentence.length) {
         submitButton.disabled = false;
-        sentenceElement.textContent = sentence[currentSentenceIndex];
-        print(sentence[currentSentenceIndex]);
+        sentenceElement2.textContent = sentence[currentSentenceIndex];
+        console.log(sentence[currentSentenceIndex]);
+        //print(sentence[currentSentenceIndex]);
         currentSentenceIndex++;
         setTimeout(submissionPhase, 5000); // display next sentence after 5 seconds
     } else {
-        sentenceElement.textContent = '';
+        sentenceElement2.textContent = '';
         endGame2();
     }
 }
 function submissionPhase(){
-    sentenceElement.textContent = '';
+    sentenceElement2.textContent = '';
     document.getElementById("submissionPhase").style.display = "block";
-setTimeout(displayNextSentence, 15000); // hide sentence after 5 seconds
+    setTimeout(displayNextSentence, 15000); // hide sentence after 5 seconds
 }
 
 // displayNextSentence();
@@ -298,11 +312,15 @@ setTimeout(displayNextSentence, 15000); // hide sentence after 5 seconds
 formElement.addEventListener('submit', (event) => {
     event.preventDefault();
     submitButton.disabled = true;
+    console.log('currentSentenceIndex' + currentSentenceIndex + "The submit button was clicked");
     if (inputElement.value === sentence[currentSentenceIndex - 1]) {
         resultElement.textContent = 'Correct!';
         score2++;
+        console.log("Incrementation of score" + score2);
+        submitButton.disabled = false;
     } else {
         resultElement.textContent = 'Incorrect';
+        submitButton.disabled = false;
     }
 });
 
