@@ -195,10 +195,13 @@ function endGame(){
 
 const sentenceElement = document.getElementById('sentence');
 const formElement = document.getElementById('form');
-const inputElement = document.getElementById('input');
+const inputElement1 = document.getElementById('input1');
 const resultElement = document.getElementById('result');
 const submitButton = document.querySelector('#form button');
 const numWordsElement = document.getElementById('numWords');
+const SubmitElement1 = document.getElementById('submitButton1');
+const SubmitElement2 = document.getElementById('submitButton2');  
+const inputElement2 = document.getElementById('input2');  
 
 let words = ['the', 'quick', 'brown', 'fox', 'jumps', 'over', 'the', 'lazy', 'dog', 'dog', 'cat', 'car', 'tree', 'book', 'phone', 'computer', 'city', 'bird', 'flower', 'river', 'mountain', 'cloud', 'ocean', 'star', 'forest', 'street', 'island', 'sun', 'moon', 'run', 'jump', 'swim', 'fly', 'read', 'write', 'think', 'dream', 'sing', 'dance', 'laugh', 'cry', 'see', 'hear', 'feel', 'smile', 'frown', 'speak', 'listen', 'walk'];
 let sentence;
@@ -221,24 +224,25 @@ function displaySentencePhase1(){
 }
 
 function submissionPhase1(){
+    console.log('submissionPhase1 starts'); 
     sentenceElement.textContent = '';
     document.getElementById("SubmissionPhase1").style.display = "block";
-    setTimeout(displaySentencePhase1,10000);
+    //setTimeout(displaySentencePhase1,10000);
 }
 
-formElement.addEventListener('submit', (event) => {
+SubmitElement1.addEventListener('click', (event) => {
     event.preventDefault();
-    submitButton.disabled = true;
-    if (inputElement.value === sentence[0]) {
+    submitButton1.disabled = true;
+    if (inputElement1.value === sentence[0]) {
         resultElement.textContent = 'Correct!';
         console.log('Correct!');
         askNumWords();
-        submitButton.disabled = false;
-        //displaySentencePhase1();
+        submitButton1.disabled = false;
+        displaySentencePhase1();
     } else {
         //resultElement.textContent = 'Incorrect';
         console.log('Incorrect');
-        submitButton.disabled = false;  
+        submitButton1.disabled = false;  
         numFinal = numWords-1;
         document.getElementById("phase3").style.display = "none";
         document.getElementById("phase4").style.display = "block";
@@ -265,10 +269,11 @@ function startPhase2(event){
     console.log('start phase 2');
     event.preventDefault();
     sentence = generateSentences(5, words, numWords);
-    sentenceElement2.textContent = '';
     console.log(sentence);
+    sentenceElement2.textContent = '';
     let currentSentenceIndex = 0;
     currentSentenceIndex = 0;
+    console.log(currentSentenceIndex);
     score2 = 0;
     displayNextSentence();
 }
@@ -290,7 +295,8 @@ function displayNextSentence() {
     console.log('displayNextSentence starts');
     document.getElementById("submissionPhase").style.display = "none";
     if (currentSentenceIndex < sentence.length) {
-        submitButton.disabled = false;
+        submitButton2.disabled = false;
+        console.log('currentSentenceIndex' + currentSentenceIndex);
         sentenceElement2.textContent = sentence[currentSentenceIndex];
         console.log(sentence[currentSentenceIndex]);
         //print(sentence[currentSentenceIndex]);
@@ -309,18 +315,19 @@ function submissionPhase(){
 
 // displayNextSentence();
 
-formElement.addEventListener('submit', (event) => {
+SubmitElement2.addEventListener('click', (event) => {
     event.preventDefault();
-    submitButton.disabled = true;
+    submitButton2.disabled = true;
     console.log('currentSentenceIndex' + currentSentenceIndex + "The submit button was clicked");
-    if (inputElement.value === sentence[currentSentenceIndex - 1]) {
+    console.log("inputElement2" + inputElement2.value);    
+    if (inputElement2.value === sentence[currentSentenceIndex]) {
         resultElement.textContent = 'Correct!';
         score2++;
         console.log("Incrementation of score" + score2);
-        submitButton.disabled = false;
+        submitButton2.disabled = false;
     } else {
         resultElement.textContent = 'Incorrect';
-        submitButton.disabled = false;
+        submitButton2.disabled = false;
     }
 });
 
