@@ -196,12 +196,13 @@ function endGame(){
 const sentenceElement = document.getElementById('sentence');
 const formElement = document.getElementById('form');
 const inputElement1 = document.getElementById('input1');
-const resultElement = document.getElementById('result');
+const resultElement1 = document.getElementById('result1');
 const submitButton = document.querySelector('#form button');
 const numWordsElement = document.getElementById('numWords');
 const SubmitElement1 = document.getElementById('submitButton1');
 const SubmitElement2 = document.getElementById('submitButton2');  
 const inputElement2 = document.getElementById('input2');  
+const resultElement2 = document.getElementById('result2'); 
 
 let words = ['the', 'quick', 'brown', 'fox', 'jumps', 'over', 'the', 'lazy', 'dog', 'dog', 'cat', 'car', 'tree', 'book', 'phone', 'computer', 'city', 'bird', 'flower', 'river', 'mountain', 'cloud', 'ocean', 'star', 'forest', 'street', 'island', 'sun', 'moon', 'run', 'jump', 'swim', 'fly', 'read', 'write', 'think', 'dream', 'sing', 'dance', 'laugh', 'cry', 'see', 'hear', 'feel', 'smile', 'frown', 'speak', 'listen', 'walk'];
 let sentence;
@@ -215,7 +216,7 @@ function askNumWords(){
 
 function displaySentencePhase1(){
     console.log('displaySentencePhase1 starts');    
-    resultElement.textContent = ' ';
+    resultElement1.textContent = ' ';
     console.log("result empty");
     document.getElementById("SubmissionPhase1").style.display = "none";
     sentence = generateSentences(1,words,numWords);
@@ -234,7 +235,7 @@ SubmitElement1.addEventListener('click', (event) => {
     event.preventDefault();
     submitButton1.disabled = true;
     if (inputElement1.value === sentence[0]) {
-        resultElement.textContent = 'Correct!';
+        resultElement1.textContent = 'Correct!';
         console.log('Correct!');
         askNumWords();
         submitButton1.disabled = false;
@@ -269,11 +270,11 @@ function startPhase2(event){
     console.log('start phase 2');
     event.preventDefault();
     sentence = generateSentences(5, words, numWords);
-    console.log(sentence);
+    console.log("sentence : " + sentence);
     sentenceElement2.textContent = '';
     let currentSentenceIndex = 0;
     currentSentenceIndex = 0;
-    console.log(currentSentenceIndex);
+    console.log("currentSentenceIndex : " + currentSentenceIndex);
     score2 = 0;
     displayNextSentence();
 }
@@ -298,7 +299,7 @@ function displayNextSentence() {
         submitButton2.disabled = false;
         console.log('currentSentenceIndex' + currentSentenceIndex);
         sentenceElement2.textContent = sentence[currentSentenceIndex];
-        console.log(sentence[currentSentenceIndex]);
+        console.log("sentence[currentSentenceIndex-1] : " + sentence[currentSentenceIndex]);
         //print(sentence[currentSentenceIndex]);
         currentSentenceIndex++;
         setTimeout(submissionPhase, 5000); // display next sentence after 5 seconds
@@ -319,14 +320,15 @@ SubmitElement2.addEventListener('click', (event) => {
     event.preventDefault();
     submitButton2.disabled = true;
     console.log('currentSentenceIndex' + currentSentenceIndex + "The submit button was clicked");
-    console.log("inputElement2" + inputElement2.value);    
-    if (inputElement2.value === sentence[currentSentenceIndex]) {
-        resultElement.textContent = 'Correct!';
+    console.log("inputElement2 : " + inputElement2.value);  
+    console.log("sentence[currentSentenceIndex] : " + sentence[currentSentenceIndex-1]);  
+    if (inputElement2.value === sentence[currentSentenceIndex-1]) {
+        resultElement2.textContent = 'Correct!';
         score2++;
-        console.log("Incrementation of score" + score2);
+        console.log("Incrementation of score : " + score2);
         submitButton2.disabled = false;
     } else {
-        resultElement.textContent = 'Incorrect';
+        resultElement2.textContent = 'Incorrect';
         submitButton2.disabled = false;
     }
 });
