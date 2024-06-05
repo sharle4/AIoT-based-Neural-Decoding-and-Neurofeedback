@@ -1,4 +1,5 @@
 //<img src="./images/croix.webp" width="950" height="120" id="monimage" />
+
 var I = "./images/";
 
 
@@ -131,6 +132,7 @@ var pointeur1 = 0;
 var currentImageIndex = -1;
 
 var score = 0;
+
  
 function ChangerImage1(){
 document.getElementById("monimage").src = images1[pointeur1];
@@ -175,7 +177,7 @@ function displayNextImage(){
 
     function IncrementScoreSeen(){
         if (Answers[currentImageIndex] == 1){
-            score ++;
+            score++;
         }
         displayNextImage();
     }
@@ -195,12 +197,12 @@ const sentenceElement = document.getElementById('sentence');
 const formElement = document.getElementById('form');
 const inputElement1 = document.getElementById('input1');
 const resultElement1 = document.getElementById('result1');
+const submitButton = document.querySelector('#form button');
+const numWordsElement = document.getElementById('numWords');
 const SubmitElement1 = document.getElementById('submitButton1');
 const SubmitElement2 = document.getElementById('submitButton2');  
 const inputElement2 = document.getElementById('input2');  
 const resultElement2 = document.getElementById('result2'); 
-const submitButton = document.querySelector('#form button');
-const numWordsElement = document.getElementById('numWords');
 
 let words = ['the', 'quick', 'brown', 'fox', 'jumps', 'over', 'the', 'lazy', 'dog', 'dog', 'cat', 'car', 'tree', 'book', 'phone', 'computer', 'city', 'bird', 'flower', 'river', 'mountain', 'cloud', 'ocean', 'star', 'forest', 'street', 'island', 'sun', 'moon', 'run', 'jump', 'swim', 'fly', 'read', 'write', 'think', 'dream', 'sing', 'dance', 'laugh', 'cry', 'see', 'hear', 'feel', 'smile', 'frown', 'speak', 'listen', 'walk'];
 let sentence;
@@ -212,21 +214,11 @@ function askNumWords(){
     numWords = prompt("Enter the number of words you want in the sequence :")
 }
 
-/*
-numWordsElement.addEventListener('change', () => {
-    sentence = generateSentences(5, words, Number(numWordsElement.value)); // generate 5 sentences from the words, each sentence is as long as the user wants theme to be
-    let currentSentenceIndex = 0;
-    currentSentenceIndex = 0;
-    score = 0;
-    displayNextSentence();
-});
-*/
-
 function displaySentencePhase1(){
     console.log('displaySentencePhase1 starts');    
     resultElement1.textContent = ' ';
     console.log("result empty");
-    document.getElementById("submissionPhase1").style.display = "none";
+    document.getElementById("SubmissionPhase1").style.display = "none";
     sentence = generateSentences(1,words,numWords);
     sentenceElement.textContent = sentence[0];
     setTimeout(submissionPhase1,5000);
@@ -235,7 +227,7 @@ function displaySentencePhase1(){
 function submissionPhase1(){
     console.log('submissionPhase1 starts'); 
     sentenceElement.textContent = '';
-    document.getElementById("submissionPhase1").style.display = "block";
+    document.getElementById("SubmissionPhase1").style.display = "block";
     //setTimeout(displaySentencePhase1,10000);
 }
 
@@ -260,6 +252,17 @@ SubmitElement1.addEventListener('click', (event) => {
     }
 });
 
+
+/*
+numWordsElement.addEventListener('change', () => {
+    sentence = generateSentences(5, words, Number(numWordsElement.value)); // generate 5 sentences from the words, each sentence is as long as the user wants theme to be
+    let currentSentenceIndex = 0;
+    currentSentenceIndex = 0;
+    score = 0;
+    displayNextSentence();
+});
+*/
+
 const sentenceElement2 = document.getElementById('sentence2');
 
 
@@ -275,8 +278,6 @@ function startPhase2(event){
     score2 = 0;
     displayNextSentence();
 }
-
-
 function generateSentences(numSentences, words, wordsPerSentence) {
     let sentences = [];
     for (let i = 0; i < numSentences; i++) {
@@ -292,10 +293,14 @@ function generateSentences(numSentences, words, wordsPerSentence) {
 
 
 function displayNextSentence() {
+    console.log('displayNextSentence starts');
     document.getElementById("submissionPhase").style.display = "none";
     if (currentSentenceIndex < sentence.length) {
         submitButton2.disabled = false;
+        console.log('currentSentenceIndex' + currentSentenceIndex);
         sentenceElement2.textContent = sentence[currentSentenceIndex];
+        console.log("sentence[currentSentenceIndex-1] : " + sentence[currentSentenceIndex]);
+        //print(sentence[currentSentenceIndex]);
         currentSentenceIndex++;
         setTimeout(submissionPhase, 5000); // display next sentence after 5 seconds
     } else {
@@ -306,22 +311,10 @@ function displayNextSentence() {
 function submissionPhase(){
     sentenceElement2.textContent = '';
     document.getElementById("submissionPhase").style.display = "block";
-setTimeout(displayNextSentence, 15000); // hide sentence after 5 seconds
+    setTimeout(displayNextSentence, 15000); // hide sentence after 5 seconds
 }
 
 // displayNextSentence();
-/*
-formElement.addEventListener('submit', (event) => {
-    event.preventDefault();
-    submitButton.disabled = true;
-    if (inputElement.value === sentence[currentSentenceIndex - 1]) {
-        resultElement.textContent = 'Correct!';
-        score2++;
-    } else {
-        resultElement.textContent = 'Incorrect, try again.';
-    }
-});
-*/
 
 SubmitElement2.addEventListener('click', (event) => {
     event.preventDefault();
@@ -339,8 +332,6 @@ SubmitElement2.addEventListener('click', (event) => {
         submitButton2.disabled = false;
     }
 });
-
-
 
 function endGame2(){
     alert("End of game! Your score is :" + score2);
