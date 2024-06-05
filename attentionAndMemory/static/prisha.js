@@ -136,6 +136,8 @@ var currentImageIndex = -1;
 var score = 0;
 
 var nbMots = 0;
+
+var time_codes = [];
  
 function ChangerImage1(){
 document.getElementById("monimage").src = images1[pointeur1];
