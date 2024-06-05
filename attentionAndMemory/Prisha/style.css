@@ -145,10 +145,11 @@ h2 {
     height: 50vh; /* Adjust as needed */
 }
 
-.button-container {
+#button-container {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-end;
     flex-direction: column;
-    height: 100vh;
+    padding-left: 400px;
+    
 }
