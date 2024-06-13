@@ -1,31 +1,85 @@
-Phase 1 : mesures et protocoles 
+# AIoT : Artifical Intelligence of Things.
+#### EEG signals for attention and memory
+.
 
-Phase 2 : IA (cours en ligne avant)
+## Summary
+.
+- Our Team
+- Project description
+- Usage
+- Roadmap
+- Credits
 
+.
+## Our Team
 
-09/04 : avoir fini pages web et protocoles
+### Team attention
+- Quentin REVILLION
+- Charles KAYSSIEH
+- Felicité YVERT
+### Team memory
+- Prisha CHANDIRAMANI
+- Manon STRASSER
 
-11/04 : premières mesures
+.
+## Project description
+.
 
-13/04 - 20/04 (vacances) : documentation sur les traitements des données + traiter 1ères données
+We chose this project based on our profound desire to understand humans and the way they think. Using AI and ML, we aim at using the EEG signals of the brain to help users gain autonomy over their attention and memory capacities.
 
-24/04 : tests sur nous-mêmes
+This project is the result of a collaboration between doctorants and our team of first year engineer students.
 
+Our job was to develop web applications which will test the attention and memory of users. Then, while learning about TinyML, we gathered data during testing sessions with volontary people. Finally, we created a complete dataset of EEG files in order to train TinyML models.
 
-A partir du 25/04 : nouvelles mesures et traitement de données (mesures le jeudi et traitement en cours)
+.
+## Usage
+.
+- **Web Applications** :
+To launch the web applications home page, you should download the project on your computer, then type "python app.py" in the terminal while being in the right folder.
 
-Les jeudis : certaines personnes chargées des mesures (1 attention, 1 mémoire) et les autres font traitement des données
+- **Testing session** :
+You can find the protocole in the git project, in the main branch :[link here](https://gitlab.telecom-paris.fr/proj104/aiot/-/blob/main/Protocole.txt?ref_type=heads)
+To register for the database, just use your email adress and a password.
 
-En cours : tout le monde traitement données (documentation + analyse des données récoltées)
+.
 
+## Roadmap for the Project
 
-02/05 : journée complète : matin analyse données + aprem mesures
+.
 
-22/05 : commencer documentation sur l'IA + parler avec les doctorants et l'encadrant des tests qu'ils ont mené       + continuer les mesures en parallèle
+### Our part :
 
-Mesures désormais prises par ceux qui faisaient traitement données
+- **Research about attention and memory** :
+We used the ressources given by the doctorants, in addition to personal research approved by our supervisor.
+- **Web Applications** :
+Both team decided to implements games based on our research, using different languages (Java, React..). We also created a database to gather the results (the EEG files and the scores of the games).
+- **Protocole** :
+After meetings with the doctorant team, we worked on the protocoles, in order to produce consistent data between tests. It also should conform to the requirements of the psychological committee (for the legal aspect of the projects outside of our realm).
+- **Gathering Data** :
+On multiple sessions, we installed the helmet that measures the EEG signals of mutliple points on the head (about 84 electrodes). Each session lasts 1 hour 45 minutes. It takes one hour to set up the helmet and 40 minutes to complete the protocole.
 
-Ceux qui prenaient les mesures commencent à se documenter sur l'IA en parallèle
+.
 
+### The rest of the project :
+.
 
-24/06 -29/06 : IA traitement signal
+- **Clean the data** :
+The doctorants worked on signal treatment (different types of transforms such as Fourrier Transform) in order for the models to learn things.
+EEG signals contain a lot of noise that needs to be removed before using them as a data set. 
+
+- **Choose a model to train** :
+The team looked at different types of model that would be adapted to our usage.
+
+- **Implementation** :
+Ultimately, the goal of the trained model is to be implemented in a small embedded device, wich should resemble earphones. It should display real time information about the attention and memory levels of the wearer.
+
+.
+
+## Credits
+.
+
+We would like to thank our supervisor, **Van-Tam Nguyen**, which helped us navigate this complex project.
+
+Thanks also to the doctorant team, composed of : Nasim Bagheri Shouraki, Remi Nahon, Aël Quélennec, YingHao Wang, who helped answer our questions and provided support during the whole time of the project.
+
+.

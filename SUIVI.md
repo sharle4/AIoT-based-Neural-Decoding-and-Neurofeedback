@@ -293,3 +293,64 @@ Cours de TinyML
 
 ### Manon: 
 Formatage du protocole pour approbation par le Psychology Comitee, Recherche de sources pour backer le protocole memory (pour l'approbation), cours TinyML (70%). Mise à jour du code des jeux pour s'ajuster au protocole
+
+### Prisha:
+Écriture du protocole sur la partie mémoire pour le Psychology Commitee. Mise à jour du code des jeux pour une harmonisation entre les jeux de Manon et les miens. 
+
+### Félicité :
+Familiarisation avec l'installation du casque. Cours de Tiny ML.
+
+## Mercredi 29/05 :
+
+### Charles :
+Séance d'audit
+
+### Prisha :
+Séance d'audit
+
+### Félicité :
+Séance d'audit de projets.
+
+
+## Mercredi 05/06 :
+ 
+ ## Félicité :
+ Installation du casque sur Manon. Cours de Tiny ML.
+
+ ## Manon :
+ Installation du casque et 3 sessions de 20 minutes de test
+
+### Charles :
+- Réalisation de mesures sur Manon (1h30 de mise en place pour le casque)
+- Suivi des tests sur la TH 2
+
+### Quentin :
+- correction de l'intégration des résultats de mémorisation à la base de données.
+- Supervisation des test d'attention de Manon
+
+### Prisha :
+Vérification du bon fonctionnement des jeux de mémoire. Installation du casque sur Manon. Supervisation des tests d'attention. 
+
+## Mercredi 12/06 :
+
+### Charles :
+- Mesure sur moi même (1h de mise en place de casque)
+- Batterie de 3 séries de test jusqu'à fin cours
+- Nettoyage casque
+
+## Manon :
+Installation du casque sur Charles, écriture du README et réflexion sur l'organisation du poster
+
+## Prisha:
+Installation du casque sur Charles. Cours de TinyML. 
+
+## Félicité :
+Installation du casque sur Charles. Réflexion sur le poster. Cours de Tiny ML.
+
+## Jeudi 13/06 : (Hors cours)
+
+### Charles : (8h30-11h45)
+- Mesure sur Quentin (1h de mise en place de casque)
+- Suivi des tests
+- MAJ du Leaderboard
+- Nettoyage casque
