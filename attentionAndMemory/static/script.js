@@ -255,7 +255,7 @@ document.addEventListener("keydown", function(event) {
     let reactionTime = new Date() - startTime;
     reactionTimes.push(reactionTime);
 
-    console.log(timeCodes);
+   
     if ((event.key === 'ArrowLeft' && directionCentre === '←') || (event.key === 'ArrowRight' && directionCentre === '→')) {
       
       isCorrect.push(1);
