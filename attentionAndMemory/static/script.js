@@ -252,10 +252,10 @@ document.addEventListener("keydown", function(event) {
     return;
   }
   if ((event.key === 'ArrowLeft') || (event.key === 'ArrowRight')) {
-    let timeCode = new Date() - startTestTime;
     let reactionTime = new Date() - startTime;
     reactionTimes.push(reactionTime);
-    timeCodes.push(timeCode);
+
+    console.log(timeCodes);
     if ((event.key === 'ArrowLeft' && directionCentre === '←') || (event.key === 'ArrowRight' && directionCentre === '→')) {
       
       isCorrect.push(1);

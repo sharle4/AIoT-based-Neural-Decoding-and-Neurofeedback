@@ -229,7 +229,7 @@ def logout():
     return redirect(url_for('index'))
 
 @app.route('/results', methods=['POST'])
-@myLoginManager
+@myLoginManager     
 def results():
     data = request.get_json()
     email = session['email']
