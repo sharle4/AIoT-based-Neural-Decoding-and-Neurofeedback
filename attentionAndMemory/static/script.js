@@ -242,7 +242,7 @@ function sendResult(reactionTime, timeCode, runningTest) {
 
 
 function showResults() {
-  sendResults();
+  // sendResults();
   resultsElement.textContent = `Vos temps de réaction sont : ${reactionTimes.join(', ')}`;
 }
 
