@@ -22,3 +22,4 @@ Notions abordées :
 - classification binaire (entropie, gain d'information)
 - overfitting et pruning (régularisation, hyper-paramètres)
 - importance des variables
+- random forests : wisdom of the crowd, bootstrap aggregating, attribute sampling
