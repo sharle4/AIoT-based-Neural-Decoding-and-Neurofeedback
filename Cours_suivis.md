@@ -17,6 +17,7 @@ Vidéo Youtube : https://www.youtube.com/watch?v=Anq4PgdASsc
 
 #### 3. Cours théorique sur les decision forests
 https://developers.google.com/machine-learning/decision-forests/growing
+
 Notions abordées : 
 - classification binaire (entropie, gain d'information)
 - overfitting et pruning (régularisation, hyper-paramètres)
