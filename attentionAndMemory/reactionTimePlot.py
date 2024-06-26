@@ -73,8 +73,8 @@ def plot_reaction_time_moving_average(db_path, email, sessionId, testId, window_
     plt.show()
 
 db_path = 'attentionAndMemory/instance/attention.db'
-email = 'quentin.revillon@telecom-paris.fr'
+email = 'manon.strasser@telecom-paris.fr'
 sessionId = 1
-testId = 2
+testId = 1
 
 plot_reaction_time_moving_average(db_path, email, sessionId, testId, window_size=10)  # Increase window_size for more smoothing
