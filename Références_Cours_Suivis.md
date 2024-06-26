@@ -1,4 +1,4 @@
-### Références des cours suivis durant le projet : 
+## Références des cours suivis durant le projet : 
 
 https://pll.harvard.edu/course/fundamentals-tinyml
 
