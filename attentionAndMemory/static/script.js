@@ -27,6 +27,7 @@ let numTests2 = 0;
 let coef;
 let initialTime;
 let responseTimeout;
+let arrowDisplayed = false;
 
 
 function negOrPos() {
@@ -70,8 +71,8 @@ function setArrow2() {  //fonction pour afficher les flèches non congruentes
 }
 
 function showArrow() {
-  let timeCode = new Date() - startTestTime;
-  timeCodes.push(timeCode);
+  
+  arrowDisplayed = true;
   arrow.style.opacity = 1;
   arrowLeft1.style.opacity = 1;
   arrowLeft2.style.opacity = 1;
@@ -83,7 +84,11 @@ function showArrow() {
   reactionTime = 1700
   reactionTimes.push(1700); // Ajouter -1 aux réponses de reactionTimes
   isCorrect.push(0);
+  let timeCode = new Date() - startTestTime;
+  timeCodes.push(timeCode);
   endTest();
+  console.log(timeCodes);
+  console.log("plus de temps");
 }, 1700);
 }
 
@@ -93,8 +98,9 @@ function hideArrow() {
   arrowLeft2.style.opacity = 0;
   arrowRight1.style.opacity = 0;
   arrowRight2.style.opacity = 0;
+  arrowDisplayed = false;
   // Annuler le délai de 3 secondes si l'utilisateur a déjà répondu
-  clearTimeout(responseTimeout);
+  // clearTimeout(responseTimeout);
 
 }
 
@@ -139,7 +145,7 @@ function startTest1() {
   d1 = Math.random() * 600 + 400;
   setTimeout(playAlert, d1)
   initialTime = new Date();
-  console.log(reactionTimes);
+
 }
 
 function startTest2() {
@@ -164,10 +170,10 @@ function endTest() {
   isRunning = false;
  
   if (numTests1 > 0){ 
-    nb_minutes_1 = 5;
+    nb_minutes_1 = 0.2;
     endTime = nb_minutes_1 * 60 * 1000; //1er test dure 5min
   } else { 
-    nb_minutes_2 = 15;
+    nb_minutes_2 = 0.2;
     endTime = nb_minutes_2 * 60 * 1000; //2ème test dure 15min
   }
   if (new Date() - startTestTime < endTime) {
@@ -177,6 +183,7 @@ function endTest() {
     } 
     if (numTests2 > 0) {
       setTimeout(startTest2, 3500-reactionTime);
+      console.log("pause durée",3500-reactionTime);
     }
   } else {
       numTests1 = 0;
@@ -237,20 +244,24 @@ function sendResult(reactionTime, timeCode, runningTest) {
 
 
 function showResults() {
-  sendResults();
   resultsElement.textContent = `Vos temps de réaction sont : ${reactionTimes.join(', ')}`;
 }
 
 document.addEventListener("keydown", function(event) {
-
+  if (!arrowDisplayed) {
+    return;
+  }
   if (!isRunning) {
     return;
   }
   if ((event.key === 'ArrowLeft') || (event.key === 'ArrowRight')) {
-    let timeCode = new Date() - startTestTime;
-    let reactionTime = new Date() - startTime;
+    reactionTime = new Date() - startTime;
     reactionTimes.push(reactionTime);
+    let timeCode = new Date() - startTestTime;
     timeCodes.push(timeCode);
+    console.log(timeCodes);
+
+   
     if ((event.key === 'ArrowLeft' && directionCentre === '←') || (event.key === 'ArrowRight' && directionCentre === '→')) {
       
       isCorrect.push(1);
