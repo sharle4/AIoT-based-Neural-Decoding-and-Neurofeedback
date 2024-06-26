@@ -88,7 +88,6 @@ function showArrow() {
   timeCodes.push(timeCode);
   endTest();
   console.log(timeCodes);
-  console.log("plus de temps");
 }, 1700);
 }
 
@@ -100,7 +99,7 @@ function hideArrow() {
   arrowRight2.style.opacity = 0;
   arrowDisplayed = false;
   // Annuler le délai de 3 secondes si l'utilisateur a déjà répondu
-  // clearTimeout(responseTimeout);
+  clearTimeout(responseTimeout);
 
 }
 
@@ -145,7 +144,7 @@ function startTest1() {
   d1 = Math.random() * 600 + 400;
   setTimeout(playAlert, d1)
   initialTime = new Date();
-
+  console.log(reactionTimes);
 }
 
 function startTest2() {
@@ -183,7 +182,6 @@ function endTest() {
     } 
     if (numTests2 > 0) {
       setTimeout(startTest2, 3500-reactionTime);
-      console.log("pause durée",3500-reactionTime);
     }
   } else {
       numTests1 = 0;
@@ -244,6 +242,7 @@ function sendResult(reactionTime, timeCode, runningTest) {
 
 
 function showResults() {
+  // sendResults();
   resultsElement.textContent = `Vos temps de réaction sont : ${reactionTimes.join(', ')}`;
 }
 
@@ -255,7 +254,7 @@ document.addEventListener("keydown", function(event) {
     return;
   }
   if ((event.key === 'ArrowLeft') || (event.key === 'ArrowRight')) {
-    reactionTime = new Date() - startTime;
+    let reactionTime = new Date() - startTime;
     reactionTimes.push(reactionTime);
     let timeCode = new Date() - startTestTime;
     timeCodes.push(timeCode);
