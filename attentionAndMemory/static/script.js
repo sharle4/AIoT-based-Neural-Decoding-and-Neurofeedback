@@ -71,8 +71,7 @@ function setArrow2() {  //fonction pour afficher les flèches non congruentes
 }
 
 function showArrow() {
-  let timeCode = new Date() - startTestTime;
-  timeCodes.push(timeCode);
+  
   arrowDisplayed = true;
   arrow.style.opacity = 1;
   arrowLeft1.style.opacity = 1;
@@ -85,7 +84,10 @@ function showArrow() {
   reactionTime = 1700
   reactionTimes.push(1700); // Ajouter -1 aux réponses de reactionTimes
   isCorrect.push(0);
+  let timeCode = new Date() - startTestTime;
+  timeCodes.push(timeCode);
   endTest();
+  console.log(timeCodes);
 }, 1700);
 }
 
@@ -254,6 +256,9 @@ document.addEventListener("keydown", function(event) {
   if ((event.key === 'ArrowLeft') || (event.key === 'ArrowRight')) {
     let reactionTime = new Date() - startTime;
     reactionTimes.push(reactionTime);
+    let timeCode = new Date() - startTestTime;
+    timeCodes.push(timeCode);
+    console.log(timeCodes);
 
    
     if ((event.key === 'ArrowLeft' && directionCentre === '←') || (event.key === 'ArrowRight' && directionCentre === '→')) {
