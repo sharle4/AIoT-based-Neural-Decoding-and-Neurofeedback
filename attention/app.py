@@ -57,7 +57,7 @@ def login():
 
     if verify_email(email):
         user = get_user(email)
-        if user and check_password_hash(user['password'], password):
+        if user and check_password_hash(user.password, password):
             session['email'] = email
             return redirect(url_for('testSelectionPanel'))
         else:
@@ -72,7 +72,7 @@ def signup():
 
     if not verify_email(email):
         print("je suis entré")
-        hashed_password = generate_password_hash(password, method='sha256')
+        hashed_password = generate_password_hash(password, method='pbkdf2:sha256')
         register_user(email, hashed_password)
         session['email'] = email
         return redirect(url_for('testSelectionPanel'))
