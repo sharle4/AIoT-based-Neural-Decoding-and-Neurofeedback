@@ -1,6 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import splitSignal as ss
+import signalTreatment as st
 
 def classify_reaction_times(dbpath, email, sessionId, testId):
     reactionTimes, timeCodes = ss.getDataForSession(dbpath, email, sessionId, testId)
@@ -63,25 +64,95 @@ def getAllData(db_path):
                 print(f"Results for {names[i]} (Session: {sessionId}, Test: {testId}) saved in {names[i]}-session{sessionId}-test{testId}.txt")
 
 
-def classify_reaction_times_module(dbpath, email, sessionId, testId):
-    reactionTimes, timeCodes = ss.getDataForSession(dbpath, email, sessionId, testId)
+def classify_reaction_times_module(reactionTimes, timeCodes, nb_splits=3):
+    # if email == "prisha.chandiramani@telecom-paris.fr":
+    #     reactionTimes, timeCodes = ss.getDataForPrishaSession(dbpath, email, sessionId, testId)
+    # else:
+    #     reactionTimes, timeCodes = ss.getDataForSession(dbpath, email, sessionId, testId)
+
     filteredReactionTimes = [rt for rt in reactionTimes if rt != 1700]
     
     mu = np.mean(filteredReactionTimes)
     sigma = np.std(filteredReactionTimes)
-    print(sigma)
+    # print(sigma)
     
-    result = np.zeros(len(reactionTimes))
+    result = []
+    if nb_splits == 3:
+        for rt, tc in zip(reactionTimes, timeCodes):
+            if rt < mu - sigma:
+                result.append([0, 0, 1])
+            elif mu - sigma <= rt <= mu + sigma:
+                result.append([0, 1, 0])
+            else:
+                result.append([1, 0, 0])
+    if nb_splits == 5:
+        for rt, tc in zip(reactionTimes, timeCodes):
+            if rt <= mu - sigma:
+                result.append([0, 0, 0, 0, 1])
+            elif mu - sigma < rt <= mu - sigma/2:
+                result.append([0, 0, 0, 1, 0])
+            elif mu - sigma/2 < rt < mu + sigma/2:
+                result.append([0, 0, 1, 0, 0])
+            elif mu + sigma/2 < rt <= mu + sigma:
+                result.append([0, 1, 0, 0, 0])
+            elif mu + sigma:
+                result.append([1, 0, 0, 0, 0])
 
-    for rt, tc in zip(reactionTimes, timeCodes):
-        if rt < mu - sigma:
-            result.append([0, 0, 1])
-        elif mu - sigma <= rt <= mu + sigma:
-            result.append([0, 1, 0])
-        else:
-            result.append([1, 0, 0])
+    return np.array(result)
 
-    return result
+def parseFileName(fileName):
+    s = fileName.split('_')
+    name, _, gameType, sessionId = s[0], s[1], s[2], s[3]
+    filenames_emails = {"Kayssieh":"charleskayssieh@gmail.com", "Revillon":"quentin.revillon@telecom-paris.fr", "Yvert":"felicite.yvert4@gmail.com", "Strasser":"manon.strasser@telecom-paris.fr", "Chandiramani":"prisha.chandiramani@telecom-paris.fr"}
+    email = filenames_emails[name]
+    if gameType == "Congruent":
+        testId = 1
+    else:
+        testId = 2
+    sessionId = int(sessionId.split('.')[0]) 
+
+    return name, email, sessionId, testId
+
+def get_files_in_folder(folder_path):
+        import os
+        files = []
+        for file in os.listdir(folder_path):
+            if os.path.isfile(os.path.join(folder_path, file)):
+                files.append(file)
+        return files
+
+def filePathFromFileName(fileName):
+    name, email, sessionId, testId = parseFileName(fileName)
+    if name == "Chandiramani":
+        file_path = 'C:/Users/quent/Télécom/Cours/Proj/Proj104/aiot/attentionAndMemory/signaux EEG Prisha/' + fileName
+    else: 
+        file_path = 'C:/Users/quent/Télécom/Cours/Proj/Proj104/aiot/attentionAndMemory/signaux EEG/' + fileName
+    return file_path
+
+def reactionTimesAndTimeCodesFromFileName(fileName):
+    name, email, sessionId, testId = parseFileName(fileName)
+    if name == "Chandiramani":
+        dbpath = 'C:/Users/quent/Télécom/Cours/Proj/Proj104/aiot/attentionAndMemory/instance Prisha/attention.db'
+        reactionTimes, timeCodes = ss.getDataForPrishaSession(dbpath, email, sessionId, testId)
+    else:
+        dbpath = 'C:/Users/quent/Télécom/Cours/Proj/Proj104/aiot/attentionAndMemory/instance/attention.db'
+        reactionTimes, timeCodes = ss.getDataForSession(dbpath, email, sessionId, testId)
+    return reactionTimes, timeCodes
+        
+
+def getDataAndLabels(fileName):
+    filePath = filePathFromFileName(fileName)
+    reactionTimes, timeCodes = reactionTimesAndTimeCodesFromFileName(fileName)
     
 
-db_path = 'attentionAndMemory/instance/attention.db'
+    labels = classify_reaction_times_module(reactionTimes, timeCodes, nb_splits=3)
+    data = st.fftChunksFromFile(filePath, timeCodes)
+    
+    return data, labels
+
+    
+if __name__ == "__main__":
+    # x, y = getDataAndLabels("Kayssieh_Charles_NonCongruent_2.xdf")
+    # print(len(x), len(y))
+    x, y = getDataAndLabels("Revillon_Quentin_NonCongruent_1.xdf")
+    print(len(x), len(y))

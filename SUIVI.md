@@ -403,6 +403,10 @@ Installation du casque sur Charles. Réflexion sur le poster. Cours de Tiny ML. 
 
 - Lecture et compréhension du code Python des doctorants de traîtement des données avec un modèle de ML.
 
+### Quentin :
+- Lecture du code de ML des doctorants appliqué à des eeg. 
+- Session de questions avec l'auteur doctorant
+
 ## Mardi 25/06 :
 
 ### Félicité :
@@ -411,16 +415,39 @@ Installation du casque sur Charles. Réflexion sur le poster. Cours de Tiny ML. 
 - Introduction aux random forests
 
 ### Charles :
-- Labellisation des datas
+- Labellisation + Tri des datas
 
 ### Prisha :
 - Continuation de la lecture et compréhension du code des doctorants, modifications de quelques fonctions pour qu'elles fonctionnent sur nos ordinateurs
 - Rendez-vous avec les doctorants pour qu'ils nous expliquent plus en détails le code
 - Cours de Kaggle sur RandomForest
 
+### Quentin
+- nettoyage des données dédoublées dans la base de données
+- correction des time stamps
 
 ## Mercredi 26/06 : 
+
+### Charles
+- Fin de Labellisation et du tri des données + adaptation pour utlisation sur chunks
 
 ### Prisha
 - Cours youtube détaillé sur RandomForest
 - Mise du casque sur moi pour récolter plus de données
+- Ecriture d'un code implémentant Random Forest sur la base de donnés MNIST
+
+### Quentin
+- nettoyage des données dédoublées dans la base de données
+- découpage des signaux en chunks
+- preprocessing, tf + padding
+
+### Félicité
+- Cours théorique détaillé sur les decision trees et random forests
+- Tests pratiques d'application avec un dataset présent sur le site de cours
+- Plus de détails sur la formation suivie dans la branche Félicité/Cours_suivis.md
+
+## Jeudi 27/06 :
+
+### Prisha
+- test des codes doctorants avec notre dataset
+- modification des paramètres pour voir s'il était possible d'améliorer les performances du modèle

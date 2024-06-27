@@ -79,30 +79,30 @@ def get_files_in_folder(folder_path):
                 files.append(file)
         return files
 
-def parseFileName(file):
-    s = file.split('_')
-    return s[0], s[1], s[2], s[3]
+# def parseFileName(file):
+#     s = file.split('_')
+#     return s[0], s[1], s[2], s[3]
 
-def getAllData(db_path):
-    data = {}
+# def getAllData(db_path):
+#     data = {}
 
-    files = get_files_in_folder('./signaux EEG')
-    # print(files)
-    filenames_emails = {"Kayssieh":"charleskayssieh@gmail.com", "Revillon":"quentin.revillon@telecom-paris.fr", "Yvert":"felicite.yvert4@gmail.com", "Strasser":"manon.strasser@telecom-paris.fr"}
-    for file in files:
-        name, _, gameType, sessionId = parseFileName(file)
-        email = filenames_emails[name]
-        if gameType == "Congruent":
-            testId = 1
-        else:
-            testId = 2
-        sessionId = int(sessionId.split('.')[0])
+#     files = get_files_in_folder('./signaux EEG')
+#     # print(files)
+#     filenames_emails = {"Kayssieh":"charleskayssieh@gmail.com", "Revillon":"quentin.revillon@telecom-paris.fr", "Yvert":"felicite.yvert4@gmail.com", "Strasser":"manon.strasser@telecom-paris.fr"}
+#     for file in files:
+#         name, _, gameType, sessionId = parseFileName(file)
+#         email = filenames_emails[name]
+#         if gameType == "Congruent":
+#             testId = 1
+#         else:
+#             testId = 2
+#         sessionId = int(sessionId.split('.')[0])
 
-        reactionTimes, timeCodes = getDataForSession(db_path, email, sessionId, testId)
+#         reactionTimes, timeCodes = getDataForSession(db_path, email, sessionId, testId)
         
-        fileData = reactionTimes, timeCodes
-        data[file] = fileData
-    return data
+#         fileData = reactionTimes, timeCodes
+#         data[file] = fileData
+#     return data
 
 def getRidDoublons(reactionTimes, timeCodes, isCorrect):
     
@@ -158,17 +158,32 @@ def getDataForSession(db_path, email, sessionId, testId):
     # print(len(reactionTimes), len(timeCodes), len(isCorrect))
     return reactionTimes, timeCodes
 
+def getDataForPrishaSession(db_path, email, sessionId, testId):
+    reactionTimes, timeCodes, isCorrect = getReactionTimesAndTimeCodesAndIsCorrect(db_path, email, sessionId, testId)
+    # print(len(reactionTimes), len(timeCodes), len(isCorrect))
+    # reactionTimes, timeCodes, isCorrect = getRidDoublons(reactionTimes, timeCodes, isCorrect)
+    # print(len(reactionTimes), len(timeCodes), len(isCorrect))
+    # reactionTimes, clickTimeCodes, isCorrect = separateApparitionXClickTimeCodes(reactionTimes, timeCodes, isCorrect)
+    # print(len(reactionTimes), len(clickTimeCodes), len(isCorrect))
+    reactionTimes, timeCodes, isCorrect = isNotCorrectTo1700(reactionTimes, timeCodes, isCorrect)
+    # print(len(reactionTimes), len(timeCodes), len(isCorrect))
+    return reactionTimes, timeCodes
+
+
 # files = get_files_in_folder(folder_path)
 # print(files)
 if __name__ == '__main__':
     # apparition, click = separateApparitionXClickTimeCodes(reactionTimes=[5,1700,1700,8], timeCodes=[1,6,7,10,7,9])
     # print(len(apparition))
     # print(len(click))
+    import numpy as np
 
-
-    db_path = './instance/attention.db'
+    db_path = './instance Prisha/attention.db'
     # data = getDataFileNamesXReactionTimesXTimesCodes(db_path)
-    getDataForSession(db_path, "quentin.revillon@telecom-paris.fr", 1, 2)
+    rT, tC = getDataForPrishaSession(db_path, "prisha.chandiramani@telecom-paris.fr", 1, 2)
+
+    
+    
     # data = getAllData(db_path)
     # print(data)
 
