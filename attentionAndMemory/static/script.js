@@ -169,10 +169,10 @@ function endTest() {
   isRunning = false;
  
   if (numTests1 > 0){ 
-    nb_minutes_1 = 5;
+    nb_minutes_1 = 1;
     endTime = nb_minutes_1 * 60 * 1000; //1er test dure 5min
   } else { 
-    nb_minutes_2 = 15;
+    nb_minutes_2 = 1;
     endTime = nb_minutes_2 * 60 * 1000; //2ème test dure 15min
   }
   if (new Date() - startTestTime < endTime) {
